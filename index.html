@@ -158,4 +158,191 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 8px 14px;
-      cursor
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Engineering Portfolio · UC Irvine BME</div>
+    <h1>Sharvaani Kulkarni</h1>
+    <p class="lead">
+      Hi! I'm Sharvaani Kulkarni, and I am a sophomore studying Biomedical Engineering at the University of California, Irvine.
+      I am passionate about healthcare innovation, with a particular interest in medical device design and diagnostic technologies.
+    </p>
+
+    <div class="explore-label">Explore</div>
+    <nav class="explore-row" aria-label="Jump to projects">
+      <a class="explore-btn" href="#king-lab">01 / Liposuction Cannula Research</a>
+      <a class="explore-btn" href="#velora">02 / VELORA Dual-Ring Pessary</a>
+      <a class="explore-btn" href="#skinmatch">03 / SkinMatch MATLAB</a>
+    </nav>
+
+    <section class="card" id="king-lab">
+      <span class="tag">UNDERGRADUATE RESEARCH · KING LAB &amp; UROP FELLOW</span>
+      <h2>Self-Rotating Liposuction Cannula (Dr. Christine King Lab)</h2>
+      <p>
+        As an Undergraduate Researcher and UROP Fellow in UC Irvine's Dr. Christine King Lab (with Physician Mentor
+        Dr. Larry S. Nichter), I am developing a passively self-rotating, motorless liposuction cannula tip aimed at
+        improving tissue resection and aspiration efficiency without adding powered actuators at the distal end. I have
+        created parametric CAD concepts in SolidWorks and Onshape across multiple tip geometries—including angled ports,
+        curved blades, and expandable nitinol basket concepts—to examine trade-offs between tissue engagement, aspiration
+        flow, and manufacturability. In parallel, I am running CFD and structural simulations in SimScale and FEBio to
+        evaluate flow profiles, pressure gradients, and stress concentrations, and preparing for gelatin phantom and porcine
+        adipose tissue validation.
+      </p>
+
+      <div class="deck" data-deck="king">
+        <div class="slide-stage" id="kingStage" title="Click to zoom">
+          <img id="kingImg" src="curved-blade.png" alt="Curved Blade Tip: Three propeller-like fins that turn the push-pull stroke into rotation modeled on SolidWorks." />
+        </div>
+        <div class="slide-meta">
+          <p class="slide-caption" id="kingCaption">Slide 1/3 — Curved Blade Tip: Three propeller-like fins that turn the push-pull stroke into rotation modeled on SolidWorks.</p>
+          <div class="deck-controls">
+            <button class="deck-btn" type="button" id="kingPrev">← Prev</button>
+            <button class="deck-btn" type="button" id="kingNext">Next →</button>
+          </div>
+        </div>
+        <div class="dots" id="kingDots"></div>
+      </div>
+    </section>
+
+    <section class="card" id="velora">
+      <span class="tag">MEDICAL DEVICE DEVELOPMENT · BMES MEDTECH FOUNDERS</span>
+      <h2>VELORA: Dual-Ring, Pressure-Adaptive Pessary</h2>
+      <p>
+        As the Project Lead in UC Irvine's BMES MedTech Founders program, I am spearheading a three-person team to develop
+        VELORA, a dual-ring, pressure-adaptive pessary designed to dynamically absorb intra-abdominal loads and improve
+        patient comfort for pelvic organ prolapse. Following our validated concept pitch to engineering faculty at the
+        Idea Incubator, I am overseeing functional prototyping, mechanical load-distribution validation, and business model
+        development ahead of the BMES Open Mic Competition.
+      </p>
+
+      <div class="deck" data-deck="velora">
+        <div class="slide-stage" id="veloraStage" title="Click to zoom">
+          <img id="veloraImg" src="velora-1.png" alt="VELORA Dual-Ring Pessary Slide 1" />
+        </div>
+        <div class="slide-meta">
+          <p class="slide-caption" id="veloraCaption">Slide 1/2 — VELORA Dual-Ring Pessary (upload velora-1.png to display).</p>
+          <div class="deck-controls">
+            <button class="deck-btn" type="button" id="veloraPrev">← Prev</button>
+            <button class="deck-btn" type="button" id="veloraNext">Next →</button>
+          </div>
+        </div>
+        <div class="dots" id="veloraDots"></div>
+      </div>
+    </section>
+
+    <section class="card" id="skinmatch">
+      <span class="tag">03 / COMPUTING · BME 60B</span>
+      <h2>SkinMatch (MATLAB Sandbox Project)</h2>
+      <p>Ready for the next baby step—we will expand SkinMatch's full write-up, charts, and video link next.</p>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button">Close (Esc)</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    function openLightbox(slide) {
+      lightboxImg.src = slide.src;
+      lightboxImg.alt = slide.caption;
+      lightboxCaption.textContent = slide.caption;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    function initDeck({ stageId, imgId, captionId, prevId, nextId, dotsId, slides }) {
+      let currentIdx = 0;
+      const imgEl = document.getElementById(imgId);
+      const captionEl = document.getElementById(captionId);
+      const dotsEl = document.getElementById(dotsId);
+
+      function render(idx) {
+        currentIdx = (idx + slides.length) % slides.length;
+        const slide = slides[currentIdx];
+        imgEl.src = slide.src;
+        imgEl.alt = slide.caption;
+        captionEl.textContent = slide.caption;
+        dotsEl.querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === currentIdx));
+      }
+
+      slides.forEach((_, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dot-btn' + (i === 0 ? ' active' : '');
+        btn.textContent = `Slide ${i + 1}`;
+        btn.addEventListener('click', () => render(i));
+        dotsEl.appendChild(btn);
+      });
+
+      document.getElementById(prevId).addEventListener('click', () => render(currentIdx - 1));
+      document.getElementById(nextId).addEventListener('click', () => render(currentIdx + 1));
+      document.getElementById(stageId).addEventListener('click', () => openLightbox(slides[currentIdx]));
+    }
+
+    initDeck({
+      stageId: 'kingStage',
+      imgId: 'kingImg',
+      captionId: 'kingCaption',
+      prevId: 'kingPrev',
+      nextId: 'kingNext',
+      dotsId: 'kingDots',
+      slides: [
+        {
+          src: 'curved-blade.png',
+          caption: 'Slide 1/3 — Curved Blade Tip: Three propeller-like fins that turn the push-pull stroke into rotation modeled on SolidWorks.'
+        },
+        {
+          src: 'expandable-basket.png',
+          caption: 'Slide 2/3 — Expandable Basket: Twisted stainless steel cannula tip for loosening dense fibrous fat tissue, modeled on SolidWorks.'
+        },
+        {
+          src: 'Research%20Symposium.png',
+          caption: 'Slide 3/3 — BMES Research Symposium Poster: Self-Rotating, Resistance-Driven Liposuction Cannula for Tissue Shearing in Low-Resource Settings.'
+        }
+      ]
+    });
+
+    initDeck({
+      stageId: 'veloraStage',
+      imgId: 'veloraImg',
+      captionId: 'veloraCaption',
+      prevId: 'veloraPrev',
+      nextId: 'veloraNext',
+      dotsId: 'veloraDots',
+      slides: [
+        {
+          src: 'velora-1.png',
+          caption: 'Slide 1/2 — VELORA Dual-Ring Pessary (upload velora-1.png to display).'
+        },
+        {
+          src: 'velora-2.png',
+          caption: 'Slide 2/2 — VELORA Dual-Ring Pessary (upload velora-2.png to display).'
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
